@@ -3,7 +3,7 @@ group :development do
   gem "letter_opener"
 end
 gem "devise"
-gem "pagy", "~> 6.2"
+gem "pagy", "~> 43.8"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.1.4", ">= 8.1.4.1"
