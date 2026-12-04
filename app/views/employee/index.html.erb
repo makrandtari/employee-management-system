@@ -27,6 +27,7 @@
             <th>Department</th>
 
             <th>Profile</th>
+            <th colspan="2">Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -53,7 +54,7 @@
             <% end %>
           <% else %>
             <tr>
-              <td colspan="5">No employees found.</td>
+              <td colspan="8">No employees found.</td>
             </tr>
           <% end %>
 
@@ -70,7 +71,7 @@
       <%# Previous Button %>
       <% if @pagy.prev %>
         <li class="page-item">
-          <%= link_to '&laquo; Previous'.html_safe, url_for(page: @pagy.prev), class: 'page-link' %>
+          <%= link_to '&laquo; Previous'.html_safe, url_for(page: @pagy.prev, search: params[:search]), class: 'page-link' %>
         </li>
       <% else %>
         <li class="page-item disabled"><span class="page-link">&laquo; Previous</span></li>
@@ -80,7 +81,7 @@
       <% @pagy.series.each do |item| %>
         <% if item.is_a?(Integer) %>
           <li class="page-item">
-            <%= link_to item, url_for(page: item), class: 'page-link' %>
+            <%= link_to item, url_for(page: item, search: params[:search]), class: 'page-link' %>
           </li>
         <% elsif item.is_a?(String) %>
           <li class="page-item active">
@@ -94,7 +95,7 @@
       <%# Next Button %>
       <% if @pagy.next %>
         <li class="page-item">
-          <%= link_to 'Next &raquo;'.html_safe, url_for(page: @pagy.next), class: 'page-link' %>
+          <%= link_to 'Next &raquo;'.html_safe, url_for(page: @pagy.next, search: params[:search]), class: 'page-link' %>
         </li>
       <% else %>
         <li class="page-item disabled"><span class="page-link">Next &raquo;</span></li>
@@ -104,5 +105,4 @@
 <% end %>
 
 </nav>
-<div>
 </div>

@@ -51,7 +51,7 @@
           <%= link_to "Add Employee", new_employee_path,
               class: "sidebar-link" %>
 
-        <% else %>
+        <% elsif current_user.employee_id.present? %>
 
           <p class="sidebar-heading">EMPLOYEE MENU</p>
 
@@ -62,7 +62,7 @@
         <% end %>
 
         <div class="mt-auto pt-4">
-          <%= button_to "Logout", logout_path,
+          <%= button_to "Logout", destroy_user_session_path,
               method: :delete,
               class: "btn btn-danger w-100" %>
         </div>

@@ -6,7 +6,7 @@
           <div class="errors">
             <h3>Please fix these errors:</h3>
             <% @employee.errors.full_messages.each do |message| %>
-              <p><%= message %></p>
+              <p style="color: red;"><%= message %></p>
             <% end %>
           </div>
         <% end %>

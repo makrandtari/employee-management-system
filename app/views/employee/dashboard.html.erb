@@ -63,4 +63,32 @@
       <h2><%= @total_departments %></h2>
     </div>
   </div>
+
+  <div class="card mt-4 p-3">
+    <h5 class="mb-3">Recent Employees</h5>
+    <% if @recent_employees.present? %>
+      <table class="table table-sm mb-0">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Designation</th>
+            <th>Department</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @recent_employees.each do |employee| %>
+            <tr>
+              <td><%= employee.name %></td>
+              <td><%= employee.email %></td>
+              <td><%= employee.designation %></td>
+              <td><%= employee.department&.department_name || "Not Assigned" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="text-muted mb-0">No employees added yet.</p>
+    <% end %>
+  </div>
 </div>

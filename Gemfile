@@ -1,4 +1,8 @@
 source "https://rubygems.org"
+group :development do
+  gem "letter_opener"
+end
+gem "devise"
 gem "pagy", "~> 6.2"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"

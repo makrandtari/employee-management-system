@@ -20,7 +20,11 @@
 
   <div>
     <%= f.label :email, class: "font-weight-bold"%>
-    <%= f.email_field :email, class: "form-control mb-2" %>
+  <%= f.email_field :email,
+    class: "form-control",
+    required: true,
+    pattern: "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}",
+    title: "Please enter a valid email address" %>
   </div>
 
   <div>
@@ -29,7 +33,8 @@
   </div>
 
   <%= f.submit "Login", class: "btn btn-primary mt-2" %>
-
+<%= link_to "Forgot your password?",
+            new_user_password_path %>
 <% end %>
 </div>
 </div>

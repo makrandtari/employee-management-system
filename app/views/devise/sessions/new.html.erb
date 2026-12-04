@@ -1,0 +1,40 @@
+<div class="row justify-content-center">
+  <div class="card mt-5">
+    <div class="card-body">
+      <% if flash[:alert].present? %>
+        <p style="color: red;"><%= flash[:alert] %></p>
+      <% end %>
+
+      <% if flash[:notice].present? %>
+        <p style="color: green;"><%= flash[:notice] %></p>
+      <% end %>
+
+      <h3>Login</h3>
+
+      <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "form-group" }) do |f| %>
+        <div>
+          <%= f.label :email, class: "font-weight-bold" %>
+          <%= f.email_field :email, class: "form-control", autofocus: true, autocomplete: "email", required: true %>
+        </div>
+
+        <div class="mt-2">
+          <%= f.label :password, class: "font-weight-bold" %>
+          <%= f.password_field :password, class: "form-control", autocomplete: "current-password", required: true %>
+        </div>
+
+        <% if devise_mapping.rememberable? %>
+          <div class="mt-2">
+            <%= f.check_box :remember_me %>
+            <%= f.label :remember_me %>
+          </div>
+        <% end %>
+
+        <%= f.submit "Login", class: "btn btn-primary mt-2" %>
+      <% end %>
+
+      <div class="mt-2">
+        <%= render "devise/shared/links" %>
+      </div>
+    </div>
+  </div>
+</div>

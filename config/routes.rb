@@ -1,26 +1,25 @@
 Rails.application.routes.draw do
+  devise_for :users,
+             path: "",
+             path_names: { sign_in: "login", sign_out: "logout" }
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
   root "employee#index"
   get "employee_dashboard", to: "employee#dashboard", as: :employee_dashboard
   get "employee/index", to: "employee#index"
   post "employee/index", to: "employee#create"
-  resources :employee do
-    collection do
-      get :search
-    end
-  end
+  resources :employee
   resources :department
 
   get "department/index", to: "department#index"
   post "department/index", to: "department#create"
 
-  get "login", to: "sessions#new", as: :login
-  post "login", to: "sessions#create"
-  delete "logout", to: "sessions#destroy", as: :logout
+  get "change_password",
+    to: "password_changes#new",
+    as: :new_password_change
 
-  get "login", to: "sessions#new"
-  post "login", to: "sessions#create"
-
+  patch "change_password",
+        to: "password_changes#update",
+        as: :password_change
   # delete "employee/:id", to: "employee#destroy"
   # Defines the root path route ("/")
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

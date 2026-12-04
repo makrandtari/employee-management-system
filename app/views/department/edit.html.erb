@@ -1,4 +1,23 @@
 <div class="col-md-12 mt-5">
+  <%if @department.errors.any? %>
+    <div class="errors">
+      <h3>Please fix these errors:</h3>
+      <% @department.errors.full_messages.each do |message| %>
+        <p style="color: red;"><%= message %></p>
+      <% end %>
+    </div>
+    <% end %>
+  <% if @department.errors.any? %>
+    <div class="alert alert-danger">
+      <h5><%= pluralize(@department.errors.count, "error") %> prohibited this department from being saved:</h5>
+      <ul>
+        <% @department.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
 <%= form_with model: @department do |f| %>
   <div>
     <%= f.label :department_name  %>

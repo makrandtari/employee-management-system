@@ -1,5 +1,5 @@
 class EmployeeController < ApplicationController
-  before_action :require_login
+  before_action :authenticate_user!
   before_action :require_admin, except: [:show]
 
   def dashboard
@@ -30,7 +30,13 @@ class EmployeeController < ApplicationController
 
     unless current_user.role == "admin" ||
            current_user.employee_id == @employee.id
-      redirect_to login_path, alert: "Access denied"
+      if current_user.employee_id.present?
+        redirect_to employee_path(current_user.employee_id),
+                    alert: "Access denied"
+      else
+        redirect_to new_user_session_path,
+                    alert: "Access denied"
+      end
     end
   end
 
@@ -41,18 +47,34 @@ class EmployeeController < ApplicationController
   end
 
   def create
-    @employee = Employee.new(employee_params)
+    user = nil
 
-    if @employee.save
-      redirect_to @employee, notice: "Successfully created!"
-    else
-      @departments = Department.all
-      @pagy, @employees = pagy(Employee.all, items: 5)
+    Employee.transaction do
+      @employee = Employee.create!(employee_params)
 
-      Rails.logger.info("VALIDATION ERRORS: #{@employee.errors.full_messages}")
+      temporary_password = SecureRandom.hex(8)
 
-      render :index, status: :unprocessable_entity
+      user = User.create!(
+        name: @employee.name,
+        email: @employee.email,
+        employee_id: @employee.id,
+        role: "employee",
+        password: temporary_password,
+        password_confirmation: temporary_password,
+        must_change_password: true,
+      )
     end
+
+    user.send_reset_password_instructions
+
+    redirect_to employee_index_path,
+                notice: "Employee created. Password setup email sent."
+  rescue ActiveRecord::RecordInvalid => e
+    @employee = e.record.is_a?(Employee) ? e.record : Employee.new(employee_params)
+    @departments = Department.all
+    flash.now[:alert] = "Account creation failed: #{e.message}"
+
+    render :new, status: :unprocessable_entity
   end
 
   def edit
@@ -62,11 +84,19 @@ class EmployeeController < ApplicationController
 
   def update
     @employee = Employee.find(params[:id])
-    if @employee.update(employee_params)
-      redirect_to employee_index_path, notice: "Data successfully updated!"
-    else
-      render :edit, status: :unprocessable_entity
+    @departments = Department.all
+
+    Employee.transaction do
+      @employee.update!(employee_params)
+      if @employee.user.present?
+        @employee.user.update!(name: @employee.name, email: @employee.email)
+      end
     end
+
+    redirect_to employee_index_path, notice: "Data successfully updated!"
+  rescue ActiveRecord::RecordInvalid => e
+    flash.now[:alert] = "Update failed: #{e.message}"
+    render :edit, status: :unprocessable_entity
   end
 
   def destroy
