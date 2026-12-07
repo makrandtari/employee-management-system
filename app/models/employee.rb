@@ -3,6 +3,7 @@ class Employee < ApplicationRecord
   has_one :user, dependent: :destroy
   has_one_attached :profile_image
 
+  validates :profile_image, presence: true
   validates :name, presence: true
   validates :email, presence: true, uniqueness: true
 

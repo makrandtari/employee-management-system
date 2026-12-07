@@ -42,7 +42,6 @@ class EmployeeController < ApplicationController
 
   def new
     @employee = Employee.new
-
     @departments = Department.all
   end
 
@@ -52,7 +51,7 @@ class EmployeeController < ApplicationController
     Employee.transaction do
       @employee = Employee.create!(employee_params)
 
-      temporary_password = SecureRandom.hex(8)
+      temporary_password = generate_temporary_password
 
       user = User.create!(
         name: @employee.name,
@@ -111,5 +110,15 @@ class EmployeeController < ApplicationController
     params.require(:employee).permit(
       :name, :email, :phone, :designation, :profile_image, :department_id
     )
+  end
+
+  def generate_temporary_password
+    required = [
+      ("A".."Z").to_a.sample(random: SecureRandom),
+      ("a".."z").to_a.sample(random: SecureRandom),
+      ("0".."9").to_a.sample(random: SecureRandom),
+      %w[! @ # $ % & *].sample(random: SecureRandom),
+    ]
+    (required + SecureRandom.alphanumeric(8).chars).shuffle(random: SecureRandom).join
   end
 end

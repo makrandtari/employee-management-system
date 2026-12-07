@@ -9,6 +9,11 @@ class User < ApplicationRecord
   validates :name, presence: true
   validates :role, inclusion: { in: %w[admin employee] }
 
+  validates :password,
+            format: { with: /\A(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).+\z/,
+                      message: "must include 1 uppercase, 1 lowercase, 1 number, and 1 special character" },
+            if: :password_required?
+
   before_update :clear_must_change_password_on_reset
 
   private
